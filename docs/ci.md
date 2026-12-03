@@ -15,7 +15,9 @@ wheelgap uv.lock -p 3.13 -t linux-x86_64 --fail-on missing
 ```
 
 An index package that now needs a build on a checked target shows as `missing` and fails CI.
-Packages explicitly allowed to build still show as `source` and pass this gate.
+Packages explicitly allowed to build still show as `source` and pass this gate. With the
+[GitHub Action](#github-action), put the same thing in `args` (`uv.lock -p 3.13 -t linux-x86_64 --fail-on missing`)
+and leave out `compare-to`, so any `missing` package fails, not only a new one.
 
 ## GitHub Action
 
