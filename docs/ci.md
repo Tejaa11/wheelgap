@@ -9,8 +9,9 @@ gate, let the Python come from the project (a `.python-version`, `python` in [`[
 
 Once you have applied a complete [lockdown plan](cli.md#lockdown), check the updated lock on every
 dependency change, on the same platforms as the plan. As for any gate, let the Python come from the project (see
-above), so a pull request that bumps it is checked on the new one; run `wheelgap lockdown` again for the new Python, as
-the plan only holds for the Pythons it checked:
+above), so a pull request that bumps it is checked on the new one. The plan only holds for the Pythons it checked, so
+for a new Python make a new plan: `wheelgap lockdown` refuses a project that already sets `no-build` or
+`no-binary-package`, so take those keys out first, run it for the new Python, then put its settings in:
 
 ```bash
 wheelgap uv.lock -t linux-x86_64 --fail-on missing
