@@ -5,6 +5,18 @@ Always say which Python and platforms you ship to: otherwise the CI runner's own
 gate, let the Python come from the project (a `.python-version`, `python` in [`[tool.wheelgap]`](configuration.md), or
 `--dockerfile`), so a pull request that bumps it is checked on the new one; for a plain check, pass `-p` and `-t`.
 
+## Keep builds off
+
+Once you have applied a complete [lockdown plan](cli.md#lockdown), check the updated lock on every
+dependency change, using the same Python and platforms as the plan:
+
+```bash
+wheelgap uv.lock -p 3.13 -t linux-x86_64 --fail-on missing
+```
+
+An index package that now needs a build on a checked target shows as `missing` and fails CI.
+Packages explicitly allowed to build still show as `source` and pass this gate.
+
 ## GitHub Action
 
 Copy this workflow as it is; it works in public and private repositories:
