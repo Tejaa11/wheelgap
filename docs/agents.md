@@ -49,7 +49,8 @@ parent folder, tell the user first: the settings then apply to every project und
 
 When adding a dependency to a project that already sets `no-build = true`, check the updated lock with
 `wheelgap uv.lock -p 3.13 -t linux-x86_64 --fail-on missing` for the same targets.
-A git, path or URL dependency isn't checked: uv refuses to build it unless `no-binary-package` names it.
+A git, path (other than a workspace member) or sdist-URL dependency isn't checked: uv refuses to build it
+unless `no-binary-package` names it.
 [Lockdown](cli.md#lockdown) explains exceptions for packages that still need source builds.
 
 ## Contributing with an agent

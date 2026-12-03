@@ -8,15 +8,17 @@ gate, let the Python come from the project (a `.python-version`, `python` in [`[
 ## Keep builds off
 
 Once you have applied a complete [lockdown plan](cli.md#lockdown), check the updated lock on every
-dependency change, using the same Python and platforms as the plan:
+dependency change, on the same platforms as the plan. As for any gate, let the Python come from the project (see
+above), so a pull request that bumps it is checked on the new one; run `wheelgap lockdown` again for the new Python, as
+the plan only holds for the Pythons it checked:
 
 ```bash
-wheelgap uv.lock -p 3.13 -t linux-x86_64 --fail-on missing
+wheelgap uv.lock -t linux-x86_64 --fail-on missing
 ```
 
 An index package that now needs a build on a checked target shows as `missing` and fails CI.
 Packages explicitly allowed to build still show as `source` and pass this gate. With the
-[GitHub Action](#github-action), put the same thing in `args` (`uv.lock -p 3.13 -t linux-x86_64 --fail-on missing`)
+[GitHub Action](#github-action), put the same thing in `args` (`uv.lock -t linux-x86_64 --fail-on missing`)
 and leave out `compare-to`, so any `missing` package fails, not only a new one.
 
 ## GitHub Action
